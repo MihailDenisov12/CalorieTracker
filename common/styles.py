@@ -74,6 +74,37 @@ QFrame#sidebar {
     background-color: #183B36;
 }
 
+QLabel#sidebarTitle {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+QLabel#sidebarUser {
+    color: #DDECE6;
+}
+
+QListWidget#navigation {
+    background-color: #183B36;
+    color: white;
+    border: none;
+    outline: none;
+}
+
+QListWidget#navigation::item {
+    padding: 12px 8px;
+    border-radius: 6px;
+}
+
+QListWidget#navigation::item:hover {
+    background-color: #2C6254;
+}
+
+QListWidget#navigation::item:selected {
+    background-color: #387565;
+    color: white;
+}
+
 QFrame#card {
     background-color: white;
     border: 1px solid #DCE2E7;
