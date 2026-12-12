@@ -1,0 +1,82 @@
+APP_STYLE = """
+QMainWindow, QDialog {
+    background-color: #F5F6F8;
+}
+
+QWidget {
+    font-family: "Segoe UI";
+    font-size: 14px;
+    color: #1E293B;
+}
+
+QLabel {
+    background-color: transparent;
+}
+
+QLabel#pageTitle {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+QPushButton {
+    background-color: #387565;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+}
+
+QPushButton:hover {
+    background-color: #2C6254;
+}
+
+QPushButton:pressed {
+    background-color: #183B36;
+}
+
+QPushButton:disabled {
+    background-color: #CBD5E1;
+    color: #64748B;
+}
+
+QLineEdit, QComboBox, QSpinBox,
+QDoubleSpinBox, QDateEdit {
+    background-color: white;
+    border: 1px solid #DCE2E7;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+QLineEdit:focus, QComboBox:focus,
+QSpinBox:focus, QDoubleSpinBox:focus,
+QDateEdit:focus {
+    border: 1px solid #387565;
+}
+
+QTableWidget {
+    background-color: white;
+    border: 1px solid #DCE2E7;
+    border-radius: 6px;
+    gridline-color: #DCE2E7;
+    selection-background-color: #DDECE6;
+    selection-color: #1E293B;
+}
+
+QHeaderView::section {
+    background-color: #E8EEEB;
+    color: #1E293B;
+    padding: 8px;
+    border: none;
+    font-weight: bold;
+}
+
+QFrame#sidebar {
+    background-color: #183B36;
+}
+
+QFrame#card {
+    background-color: white;
+    border: 1px solid #DCE2E7;
+    border-radius: 8px;
+}
+"""
