@@ -9,6 +9,8 @@ from database.connection import (
 )
 
 def test_tables_created(test_connection):
+    """Проверяет наличие всех шести таблиц."""
+
     rows = test_connection.execute(
         "SELECT name FROM sqlite_master WHERE type = ?",
         ("table",)
@@ -29,6 +31,8 @@ def test_tables_created(test_connection):
 
 
 def test_negative_calories(test_connection):
+    """Проверяет запрет отрицательной калорийности."""
+
     with pytest.raises(sqlite3.IntegrityError):
         test_connection.execute(
             """
@@ -41,6 +45,8 @@ def test_negative_calories(test_connection):
 
 
 def test_foreign_key(test_connection):
+    """Проверяет запрет ссылки на несуществующего пользователя."""
+
     with pytest.raises(sqlite3.IntegrityError):
         test_connection.execute(
             """
@@ -53,6 +59,8 @@ def test_foreign_key(test_connection):
 
 
 def test_unique_diary_day(test_connection):
+    """Проверяет уникальность даты дневника для пользователя."""
+
     test_connection.execute(
         """
         INSERT INTO users (id, login, password_hash)
@@ -79,6 +87,8 @@ def test_unique_diary_day(test_connection):
         )
 
 def test_seed_database(tmp_path):
+    """Проверяет отсутствие дубликатов при повторном заполнении справочника."""
+
     db_path = tmp_path / "test_seed.db"
 
     initialize_database(db_path)
@@ -95,6 +105,8 @@ def test_seed_database(tmp_path):
 
 
 def create_sample_records(connection):
+    """Создаёт связанные записи для проверки удаления и истории."""
+
     connection.execute(
         """
         INSERT INTO users (id, login, password_hash)
@@ -131,6 +143,8 @@ def create_sample_records(connection):
 
 
 def test_product_history(test_connection):
+    """Проверяет сохранение истории при изменении и удалении продукта."""
+
     create_sample_records(test_connection)
 
     test_connection.execute(
@@ -145,6 +159,7 @@ def test_product_history(test_connection):
         "SELECT * FROM food_records WHERE id = 1"
     ).fetchone()
 
+    # Изменение справочника не должно менять прежнюю запись дневника.
     assert record["calories_per_100g"] == 165
 
     test_connection.execute(
@@ -162,6 +177,8 @@ def test_product_history(test_connection):
     assert record["weight_g"] == 250
 
 def test_diary_cascade_delete(test_connection):
+    """Проверяет каскадное удаление записей питания вместе с днём."""
+
     create_sample_records(test_connection)
 
     test_connection.execute(

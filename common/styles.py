@@ -1,4 +1,5 @@
 APP_STYLE = """
+/* Фон окон и базовая типографика */
 QMainWindow, QDialog {
     background-color: #F5F6F8;
 }
@@ -9,6 +10,7 @@ QWidget {
     color: #1E293B;
 }
 
+/* Текстовые элементы и заголовки с objectName pageTitle */
 QLabel {
     background-color: transparent;
 }
@@ -18,6 +20,7 @@ QLabel#pageTitle {
     font-weight: bold;
 }
 
+/* Кнопки и их состояния */
 QPushButton {
     background-color: #387565;
     color: white;
@@ -39,6 +42,7 @@ QPushButton:disabled {
     color: #64748B;
 }
 
+/* Поля ввода и оформление при получении фокуса */
 QLineEdit, QComboBox, QSpinBox,
 QDoubleSpinBox, QDateEdit {
     background-color: white;
@@ -53,6 +57,7 @@ QDateEdit:focus {
     border: 1px solid #387565;
 }
 
+/* Таблицы и заголовки столбцов */
 QTableWidget {
     background-color: white;
     border: 1px solid #DCE2E7;
@@ -70,6 +75,7 @@ QHeaderView::section {
     font-weight: bold;
 }
 
+/* Боковая панель и навигация */
 QFrame#sidebar {
     background-color: #183B36;
 }
@@ -105,6 +111,7 @@ QListWidget#navigation::item:selected {
     color: white;
 }
 
+/* Контейнеры информационных карточек */
 QFrame#card {
     background-color: white;
     border: 1px solid #DCE2E7;

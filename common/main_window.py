@@ -24,6 +24,8 @@ def create_help_page(context: AppContext):
     return PlaceholderPage(context, "Справка")
 
 
+# Порядок элементов определяет порядок страниц в меню.
+# Значения содержат название раздела и функцию создания страницы.
 PAGE_FACTORIES = {
     "diary": ("Дневник питания", create_diary_page),
     "products": ("Справочник продуктов", create_products_page),
@@ -35,6 +37,9 @@ PAGE_FACTORIES = {
 
 
 class MainWindow(QMainWindow):
+    """Главное окно с навигацией между функциональными разделами."""
+
+    # Управление авторизацией остаётся за вызывающим кодом.
     logout_requested = Signal()
 
     def __init__(self, context: AppContext):
@@ -45,6 +50,7 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(APP_NAME)
         self.resize(WINDOW_WIDTH, WINDOW_HEIGHT)
 
+        # Основная компоновка: боковая панель и рабочая область.
         central_widget = QWidget()
         main_layout = QHBoxLayout(central_widget)
         main_layout.setContentsMargins(0, 0, 0, 0)
@@ -65,6 +71,7 @@ class MainWindow(QMainWindow):
 
         user_label = QLabel(f"Пользователь: {context.login}")
         user_label.setObjectName("sidebarUser")
+        # Логин пользователя отображается как текст, а не HTML.
         user_label.setTextFormat(Qt.TextFormat.PlainText)
 
         logout_button = QPushButton("Выйти")
@@ -77,6 +84,7 @@ class MainWindow(QMainWindow):
 
         self.pages = QStackedWidget()
 
+        # Добавляем пункты меню и страницы в одинаковом порядке.
         for page_title, factory in PAGE_FACTORIES.values():
             self.navigation.addItem(page_title)
 
@@ -88,10 +96,14 @@ class MainWindow(QMainWindow):
 
         self.setCentralWidget(central_widget)
 
+        # Переключаем страницу при выборе пункта меню.
         self.navigation.currentRowChanged.connect(self.change_page)
         self.navigation.setCurrentRow(0)
 
     def change_page(self, index):
+        """Открывает выбранную страницу и обновляет её данные."""
+
+        # Индекс -1 означает отсутствие выбранного пункта.
         if index < 0:
             return
 
@@ -99,4 +111,6 @@ class MainWindow(QMainWindow):
         self.pages.currentWidget().refresh()
 
     def request_logout(self):
+        """Передаёт запрос на выход внешней управляющей части."""
+
         self.logout_requested.emit()

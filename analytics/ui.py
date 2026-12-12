@@ -1,3 +1,6 @@
+# Точки подключения страниц аналитики к главному окну.
+# Заглушки заменяются готовыми страницами без изменения сигнатур функций.
+
 from common.context import AppContext
 from common.pages import PlaceholderPage
 

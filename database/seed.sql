@@ -1,5 +1,5 @@
-
 -- Начальный справочник продуктов
+-- Приблизительная калорийность на 100 г для начального справочника.
 WITH initial_products (product_name, calories_per_100g) AS (
     VALUES
         ('Яблоко', 52),
@@ -28,10 +28,12 @@ INSERT INTO products (
     calories_per_100g
 )
 SELECT
+    -- Встроенные продукты не принадлежат конкретному пользователю.
     NULL,
     p.product_name,
     p.calories_per_100g
 FROM initial_products AS p
+-- Повторный запуск не добавляет уже существующие встроенные продукты.
 WHERE NOT EXISTS (
     SELECT 1
     FROM products AS existing
