@@ -1,3 +1,4 @@
+
 import sys
 import argparse
 
@@ -10,6 +11,7 @@ from common.styles import APP_STYLE
 from common.constants import APP_NAME, WINDOW_WIDTH, WINDOW_HEIGHT
 from common.main_window import MainWindow, PAGE_FACTORIES
 from common.demo import create_demo_context
+from main import run_application
 
 
 def main():
@@ -17,10 +19,18 @@ def main():
 
     parser = argparse.ArgumentParser()
 
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+
+    mode.add_argument(
         "--page",
         choices=tuple(PAGE_FACTORIES),
         help="Раздел для запуска"
+    )
+
+    mode.add_argument(
+        "--auth",
+        action="store_true",
+        help="Запуск авторизации с временной БД"
     )
 
     args = parser.parse_args()
@@ -28,6 +38,10 @@ def main():
     # Используем временную БД, не затрагивая данные пользователей
     with TemporaryDirectory() as directory:
         db_path = Path(directory) / "dev_calorie_tracker.db"
+
+        # Авторизация проверяется на пустой БД без демо-аккаунта.
+        if args.auth:
+            return run_application(db_path, [sys.argv[0]])
 
         context = create_demo_context(db_path)
 

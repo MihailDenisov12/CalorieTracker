@@ -1,35 +1,70 @@
 import sys
 
-from PySide6.QtWidgets import QApplication, QMainWindow, QLabel
+from pathlib import Path
 
-from database.connection import initialize_database, seed_database
-from common.constants import APP_NAME, WINDOW_WIDTH, WINDOW_HEIGHT
+from PySide6.QtWidgets import QApplication
+
+from account.auth_ui import LoginWindow
+from common.context import AppContext
+from common.main_window import MainWindow
 from common.styles import APP_STYLE
+from database.connection import (
+    DATABASE_PATH,
+    initialize_database,
+    seed_database
+)
+
+
+class ApplicationController:
+    """Управляет переходами между авторизацией и главным окном."""
+
+    def __init__(self, db_path: Path):
+        self.db_path = db_path
+        self.window = None
+
+    def replace_window(self, new_window):
+        """Показывает новое окно и освобождает предыдущее."""
+
+        old_window = self.window
+        self.window = new_window
+
+        # Сначала показываем новое окно, чтобы Qt не завершил приложение.
+        new_window.show()
+
+        if old_window is not None:
+            old_window.close()
+            old_window.deleteLater()
+
+    def show_login(self):
+        window = LoginWindow(self.db_path)
+        window.authenticated.connect(self.show_main)
+        self.replace_window(window)
+
+    def show_main(self, context: AppContext):
+        window = MainWindow(context)
+        window.logout_requested.connect(self.show_login)
+        self.replace_window(window)
+
+
+def run_application(db_path: Path, argv):
+    """Запускает приложение с указанной базой данных."""
+
+    initialize_database(db_path)
+    seed_database(db_path)
+
+    app = QApplication(argv)
+    app.setStyleSheet(APP_STYLE)
+
+    controller = ApplicationController(db_path)
+    controller.show_login()
+
+    return app.exec()
 
 
 def main():
-    """Инициализирует базу данных и запускает приложение."""
+    """Запускает приложение с основной базой данных."""
 
-    initialize_database()
-    seed_database()
-
-    app = QApplication(sys.argv)
-    app.setStyleSheet(APP_STYLE)
-
-    window = QMainWindow()
-    window.setWindowTitle(APP_NAME)
-    window.resize(WINDOW_WIDTH, WINDOW_HEIGHT)
-
-    # Временное окно до подключения авторизации и основных разделов.
-    label = QLabel(APP_NAME)
-    label.setObjectName("pageTitle")
-
-    window.setCentralWidget(label)
-    window.show()
-
-    # Цикл событий работает до завершения приложения.
-    sys.exit(app.exec())
-
+    sys.exit(run_application(DATABASE_PATH, sys.argv))
 
 if __name__ == "__main__":
     main()
