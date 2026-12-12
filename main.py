@@ -1,9 +1,11 @@
 import sys
 
 from PySide6.QtWidgets import QApplication, QMainWindow, QLabel
-
+from database.connection import initialize_database
 
 def main():
+    initialize_database()
+
     app = QApplication(sys.argv)
 
     window = QMainWindow()
