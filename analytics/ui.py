@@ -1016,25 +1016,34 @@ class ProgressAnalysisPage(BasePage):
 
         self.refresh()
 
+    def _ask_yes_no(self, title: str, text: str) -> bool:
+        message = QMessageBox(self)
+        message.setWindowTitle(title)
+        message.setText(text)
+        message.setIcon(QMessageBox.Icon.Question)
+        message.setStandardButtons(
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+        )
+        message.button(QMessageBox.StandardButton.Yes).setText("Да")
+        message.button(QMessageBox.StandardButton.No).setText("Нет")
+        message.setDefaultButton(QMessageBox.StandardButton.No)
+        return message.exec() == QMessageBox.StandardButton.Yes.value
+
     def _confirm_replace(
-        self,
-        record_date: str,
-        existing_weight: float,
+            self,
+            record_date: str,
+            existing_weight: float,
     ) -> bool:
         """Запрашивает подтверждение замены существующей записи за дату."""
 
-        answer = QMessageBox.question(
-            self,
+        return self._ask_yes_no(
             "Запись уже существует",
             (
                 f"За {_format_display_date(record_date)} уже сохранено "
                 f"взвешивание ({_format_weight(existing_weight)}).\n"
                 "Заменить существующую запись?"
             ),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No,
         )
-        return answer == QMessageBox.StandardButton.Yes
 
     def _on_add_weight(self) -> None:
         try:
@@ -1113,20 +1122,15 @@ class ProgressAnalysisPage(BasePage):
         self.refresh()
 
     def _on_delete_weight(self, record: WeightRecord) -> None:
-        answer = QMessageBox.question(
-            self,
-            "Удаление взвешивания",
-            (
-                f"Удалить взвешивание за "
-                f"{_format_display_date(record.record_date)} "
-                f"({_format_weight(record.weight_kg)})?"
-            ),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No,
-        )
-        if answer != QMessageBox.StandardButton.Yes:
+        if not self._ask_yes_no(
+                "Удаление взвешивания",
+                (
+                        f"Удалить взвешивание за "
+                        f"{_format_display_date(record.record_date)} "
+                        f"({_format_weight(record.weight_kg)})?"
+                ),
+        ):
             return
-
         try:
             with closing(get_connection(self.context.db_path)) as connection:
                 delete_weight_record(

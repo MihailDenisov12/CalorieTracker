@@ -183,8 +183,8 @@ def test_progress_page_add_duplicate_and_invalid_weight(
     # Повтор на сегодняшнюю дату: пользователь отказывается от замены.
     monkeypatch.setattr(
         QMessageBox,
-        "question",
-        lambda *args, **kwargs: QMessageBox.StandardButton.No,
+        "exec",
+        lambda *args, **kwargs: QMessageBox.StandardButton.No.value,
     )
     page.add_weight_input.setText("84,9")
     qtbot.mouseClick(page.add_weight_button, Qt.MouseButton.LeftButton)
@@ -193,8 +193,8 @@ def test_progress_page_add_duplicate_and_invalid_weight(
     # Повтор на сегодняшнюю дату: пользователь подтверждает замену.
     monkeypatch.setattr(
         QMessageBox,
-        "question",
-        lambda *args, **kwargs: QMessageBox.StandardButton.Yes,
+        "exec",
+        lambda *args, **kwargs: QMessageBox.StandardButton.Yes.value,
     )
     page.add_weight_input.setText("84,9")
     qtbot.mouseClick(page.add_weight_button, Qt.MouseButton.LeftButton)
@@ -212,8 +212,8 @@ def test_progress_page_delete_record_and_change_target(
     # Удаляем самую свежую запись (верхняя строка таблицы).
     monkeypatch.setattr(
         QMessageBox,
-        "question",
-        lambda *args, **kwargs: QMessageBox.StandardButton.Yes,
+        "exec",
+        lambda *args, **kwargs: QMessageBox.StandardButton.Yes.value,
     )
     actions_widget = page.weight_table.cellWidget(0, 2)
     delete_button = next(
