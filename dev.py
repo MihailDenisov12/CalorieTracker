@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from PySide6.QtWidgets import QApplication
+from PySide6.QtCore import Qt
 
 from common.styles import APP_STYLE
 from common.constants import APP_NAME, WINDOW_WIDTH, WINDOW_HEIGHT
@@ -47,6 +48,7 @@ def main():
 
         # Аргументы --page уже обработаны и не передаются Qt.
         app = QApplication([sys.argv[0]])
+        app.styleHints().setColorScheme(Qt.ColorScheme.Light)
         app.setStyleSheet(APP_STYLE)
 
         # Запускаем главное окно или отдельно выбранный раздел

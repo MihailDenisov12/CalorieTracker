@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtWidgets import QApplication
+from PySide6.QtCore import Qt
 
 from account.auth_ui import LoginWindow
 from common.context import AppContext
@@ -53,6 +54,7 @@ def run_application(db_path: Path, argv):
     seed_database(db_path)
 
     app = QApplication(argv)
+    app.styleHints().setColorScheme(Qt.ColorScheme.Light)
     app.setStyleSheet(APP_STYLE)
 
     controller = ApplicationController(db_path)
