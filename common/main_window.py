@@ -13,15 +13,11 @@ from PySide6.QtWidgets import (
 
 from common.constants import APP_NAME, WINDOW_WIDTH, WINDOW_HEIGHT
 from common.context import AppContext
-from common.pages import PlaceholderPage
 
 from nutrition.ui import create_diary_page, create_products_page
 from analytics.ui import create_energy_page, create_progress_page
 from account.ui import create_profile_page
-
-
-def create_help_page(context: AppContext):
-    return PlaceholderPage(context, "Справка")
+from account.help_ui import create_help_page
 
 
 # Порядок элементов определяет порядок страниц в меню.
