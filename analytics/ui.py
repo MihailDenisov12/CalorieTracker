@@ -921,7 +921,8 @@ class ProgressAnalysisPage(BasePage):
         header = self.weight_table.horizontalHeader()
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
+        self.weight_table.setColumnWidth(2, 155)
         history_layout.addWidget(self.weight_table)
 
         add_card = QFrame()
@@ -1166,17 +1167,24 @@ class ProgressAnalysisPage(BasePage):
                 "QWidget#tableActions { background-color: transparent; }"
             )
             actions_layout = QHBoxLayout(actions_widget)
-            actions_layout.setContentsMargins(4, 2, 4, 2)
-            actions_layout.setSpacing(6)
+            actions_layout.setContentsMargins(6, 2, 6, 2)
+            actions_layout.setSpacing(8)
+            actions_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
             edit_button = QPushButton("Изм.")
             edit_button.setStyleSheet(ACTION_LINK_STYLE)
+            edit_button.setSizePolicy(
+                QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed
+            )
             edit_button.clicked.connect(
                 lambda checked=False, item=record: self._on_edit_weight(item)
             )
 
             delete_button = QPushButton("Удалить")
             delete_button.setStyleSheet(DANGER_LINK_STYLE)
+            delete_button.setSizePolicy(
+                QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed
+            )
             delete_button.clicked.connect(
                 lambda checked=False, item=record: self._on_delete_weight(item)
             )
