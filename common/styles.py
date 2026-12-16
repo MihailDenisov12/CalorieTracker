@@ -57,14 +57,22 @@ QDateEdit:focus {
     border: 1px solid #387565;
 }
 
-/* Таблицы и заголовки столбцов */
-QTableWidget {
+/* Таблицы и списки в диалоговых окнах */
+QTableWidget, QDialog QListWidget {
     background-color: white;
-    border: 1px solid #DCE2E7;
+    alternate-background-color: #E6ECEF;
+    border: 1px solid #A8B9C2;
     border-radius: 6px;
-    gridline-color: #DCE2E7;
-    selection-background-color: #DDECE6;
+    selection-background-color: #BFDCCD;
     selection-color: #1E293B;
+}
+
+QTableWidget {
+    gridline-color: #C4D0D5;
+}
+
+QDialog QListWidget {
+    qproperty-alternatingRowColors: true;
 }
 
 QHeaderView::section {
@@ -73,6 +81,22 @@ QHeaderView::section {
     padding: 8px;
     border: none;
     font-weight: bold;
+}
+
+/* Индикаторы заполнения цели */
+QProgressBar {
+    background-color: #E6ECEF;
+    border: 1px solid #A8B9C2;
+    border-radius: 6px;
+    min-height: 22px;
+    text-align: center;
+    color: #1E293B;
+    font-weight: bold;
+}
+
+QProgressBar::chunk {
+    background-color: #BFDCCD;
+    border-radius: 5px;
 }
 
 /* Боковая панель и навигация */

@@ -1,13 +1,13 @@
 # Точки подключения страниц питания к главному окну.
-# Заглушки заменяются готовыми страницами без изменения сигнатур функций.
 
 from common.context import AppContext
-from common.pages import PlaceholderPage
+from nutrition.diary_ui import DiaryPage
+from nutrition.products_ui import ProductsPage
 
 
 def create_diary_page(context: AppContext):
-    return PlaceholderPage(context, "Дневник питания")
+    return DiaryPage(context)
 
 
 def create_products_page(context: AppContext):
-    return PlaceholderPage(context, "Справочник продуктов")
+    return ProductsPage(context)
